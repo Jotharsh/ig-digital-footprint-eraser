@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IG Digital Footprint Eraser</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img class="logo" src="icons/icon48.png" alt="" width="28" height="28" />
+        <div class="title-group">
+          <h1>IG Footprint Eraser</h1>
+          <span class="subtitle">Local-first activity cleaner</span>
+        </div>
+      </div>
+      <span id="statusBadge" class="badge badge-idle">Idle</span>
+    </header>
+
+    <section id="noticeBanner" class="notice hidden" role="alert">
+      <p id="noticeText"></p>
+      <a
+        id="openLikesLink"
+        class="notice-link hidden"
+        href="https://www.instagram.com/your_activity/interactions/likes/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open Instagram Activity Page
+      </a>
+    </section>
+
+    <section class="stats-card">
+      <div class="stat-row">
+        <span class="stat-label">Session Progress</span>
+        <span id="counterText" class="stat-value">Removed: 0 / 100</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <p id="statusDetail" class="status-detail">Ready on Interactions page.</p>
+    </section>
+
+    <section class="controls-card">
+      <div class="field-row">
+        <div class="field">
+          <label for="batchSize">Batch size (5–50)</label>
+          <input id="batchSize" type="number" min="5" max="50" value="20" />
+        </div>
+        <div class="field">
+          <label for="maxLimit">Max limit (0 = ∞)</label>
+          <input id="maxLimit" type="number" min="0" max="10000" value="100" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="minDelay">Min delay (s)</label>
+          <input id="minDelay" type="number" min="1" max="120" value="4" />
+        </div>
+        <div class="field">
+          <label for="maxDelay">Max delay (s)</label>
+          <input id="maxDelay" type="number" min="1" max="120" value="9" />
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="startBtn" class="btn btn-primary" type="button">Start</button>
+      <button id="pauseBtn" class="btn btn-secondary" type="button" disabled>Pause</button>
+      <button id="stopBtn" class="btn btn-danger" type="button" disabled>Stop</button>
+    </section>
+
+    <footer class="footer">
+      <button id="exportBtn" class="btn btn-ghost" type="button">
+        Export CSV Log
+      </button>
+      <button id="resetBtn" class="btn btn-ghost btn-muted" type="button">
+        Reset
+      </button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

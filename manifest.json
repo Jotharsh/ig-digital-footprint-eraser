@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "IG Digital Footprint Eraser",
+  "version": "1.0.0",
+  "description": "Safely automate bulk-removing Likes, Comments, Reposts, Story Replies, and Reviews on Instagram's Your Activity page. 100% local-first.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "IG Digital Footprint Eraser",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
